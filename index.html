@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>J's Bites Billing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="invoice-box">
+
+    <div class="header">
+    <div class="header-left">
+        <h2>J's Bites</h2>
+    </div>
+
+    <div class="header-right">
+        <img src="logo.jpeg" alt="Logo">
+    </div>
+</div>
+
+<hr>
+
+
+    <div class="top-section">
+        <div>
+            <label>Invoice No</label>
+            <input type="text" id="invoiceNo" value="INV-1">
+        </div>
+        <div>
+            <label>Date</label>
+            <input type="date" id="invoiceDate">
+        </div>
+    </div>
+
+    <h3>Customer Details</h3>
+    <input type="text" id="customerName" placeholder="Customer Name">
+
+    <h3>Product Details</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Unit</th>
+                    <th>Rate</th>
+                    <th>Qty</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="productTable">
+    <tr>
+        <td>
+            <select onchange="updateRate(this)">
+                <option value="">Select Product</option>
+                <option value="classic_brownie">Classic Brownie</option>
+                <option value="choco_truffle">Choco Truffle</option>
+                <option value="red_velvet">Red Velvet Cake</option>
+            </select>
+        </td>
+
+        <td>
+            <select onchange="updateRate(this)">
+                <option value="">Select Unit</option>
+                <option value="1 Piece">1 Piece</option>
+                <option value="250g">250g</option>
+                <option value="500g">500g</option>
+                <option value="1 Kg">1 Kg</option>
+                <option value="Slab">Slab</option>
+            </select>
+        </td>
+
+        <td><input type="number" readonly></td>
+        <td><input type="number" min="1" value="1" oninput="calculateRow(this)"></td>
+        <td class="amount">0</td>
+
+        <td>
+            <button class="row-btn add" onclick="addRow(this)">+</button>
+            <button class="row-btn remove" onclick="removeRow(this)">−</button>
+        </td>
+    </tr>
+</tbody>
+
+        </table>
+    </div>
+
+    <div class="total-section">
+        <h2>Total: ₹<span id="total">0</span></h2>
+    </div>
+
+    <div class="buttons">
+        <button class="btn-primary" onclick="calculateTotal()">Calculate</button>
+        <button class="btn-print" onclick="window.print()">Print Invoice</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

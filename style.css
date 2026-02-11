@@ -1,0 +1,273 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f8f8f8, #eaeaea);
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header-right img {
+    width: 120px;
+    height: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-right img {
+    width: 100px;
+}
+
+
+.invoice-box {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #333;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.top-section div {
+    flex: 1;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+h3 {
+    margin-top: 25px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th {
+    background-color: #f3f3f3;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.total-section {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+.btn-print {
+    background-color: #333;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* ================= PRINT STYLES ================= */
+/* ================= PRINT FIX ================= */
+
+@media print {
+
+      /* Hide Action column header */
+    th:last-child {
+        display: none !important;
+    }
+
+    /* Hide Action column cells */
+    td:last-child {
+        display: none !important;
+    }
+
+      .table-wrapper {
+        overflow: visible !important;
+    }
+
+    body {
+        overflow: visible !important;
+    }
+
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .invoice-box {
+        width: 100%;
+        max-width: 100%;
+        box-shadow: none;
+        border: 2px solid #000;
+        border-radius: 0;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .buttons,
+    .add-btn {
+        display: none !important;
+    }
+
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background: none;
+        border: none;
+    }
+
+    input {
+        border: none;
+        background: none;
+    }
+
+table {
+        table-layout: auto;
+        width: 100%;
+    }
+
+    th, td {
+        white-space: nowrap;
+    }
+
+    
+    td:first-child {
+        width: 30%;
+    }
+
+    .total-section {
+        border-top: 2px solid #000;
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    th:nth-child(1), td:nth-child(1) {
+        width: 35%;
+        word-break: break-word;
+    }
+
+    th:nth-child(2), td:nth-child(2) {
+        width: 15%;
+    }
+
+    th:nth-child(3), td:nth-child(3) {
+        width: 15%;
+    }
+
+    th:nth-child(4), td:nth-child(4) {
+        width: 15%;
+    }
+
+    th:nth-child(5), td:nth-child(5) {
+        width: 20%;
+    }
+    .row-btn {
+    display: none !important;
+}
+
+
+}
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+td {
+    overflow: visible;
+}
+
+.row-btn {
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+.row-btn.add {
+    background: #4CAF50;
+    color: white;
+}
+
+.row-btn.remove {
+    background: #f44336;
+    color: white;
+}
+
